@@ -1,6 +1,6 @@
 # exe — EXE1 Strict-W^X Executable Format & Freestanding Libraries
 
-**EXE (`EXE1`)** is the minimalist, strict-W^X executable and versioned-library binary format shared between the [**Sapphire**](https://github.com/sharkkhq/kyogre) assembly toolchain and the [**Ruby**](https://github.com/sharkkhq/ruby) bare-metal OS.
+**EXE (`EXE1`)** is the minimalist, strict-W^X executable and versioned-library binary format shared between the [**Sapphire**](https://github.com/sharkkhq/sapphire) assembly toolchain and the [**Ruby**](https://github.com/sharkkhq/ruby) bare-metal OS.
 
 *(Note: `EXE` / `.exe` is our own `EXE1` native container format — not Windows PE32+.)*
 

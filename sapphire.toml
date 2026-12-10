@@ -1,0 +1,3 @@
+# Standalone Sapphire package manifest for sharkkhq/exe
+[packages]
+exe = "."

@@ -123,7 +123,7 @@ else
 	contract validate_tls0
 		inputs    abi.arg0, abi.arg1, abi.arg2, abi.arg3
 		outputs   abi.ret0
-		clobbers  abi.volatile_gp, flags
+		clobbers  abi.arg0, abi.arg1, abi.arg2, abi.arg3, abi.arg4, abi.arg5, abi.ret0, abi.ret1, abi.t0, abi.t1, flags
 		stack_max 80
 		stack_net 0
 	end
@@ -132,7 +132,7 @@ else
 	contract validate_rel0
 		inputs    abi.arg0, abi.arg1, abi.arg2
 		outputs   abi.ret0
-		clobbers  abi.volatile_gp, flags
+		clobbers  abi.arg0, abi.arg1, abi.arg2, abi.arg3, abi.arg4, abi.arg5, abi.ret0, abi.ret1, abi.t0, abi.t1, flags
 		stack_max 96
 		stack_net 0
 	end
@@ -141,7 +141,7 @@ else
 	contract validate
 		inputs    abi.arg0, abi.arg1, abi.arg2, abi.arg3
 		outputs   abi.ret0
-		clobbers  abi.volatile_gp, flags
+		clobbers  abi.arg0, abi.arg1, abi.arg2, abi.arg3, abi.arg4, abi.arg5, abi.ret0, abi.ret1, abi.t0, abi.t1, flags
 		stack_max 832
 		stack_net 0
 	end
@@ -150,7 +150,7 @@ else
 	contract validate_dep0
 		inputs    abi.arg0, abi.arg1, abi.arg2, abi.arg3
 		outputs   abi.ret0
-		clobbers  abi.volatile_gp, flags
+		clobbers  abi.arg0, abi.arg1, abi.arg2, abi.arg3, abi.arg4, abi.arg5, abi.ret0, abi.ret1, abi.t0, abi.t1, flags
 		stack_max 160
 		stack_net 0
 	end

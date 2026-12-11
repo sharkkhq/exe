@@ -1543,7 +1543,7 @@ else
 					end
 				end
 
-				// 4. Optional source capsule (GRD1) bounds & magic
+				// 4. Optional source capsule (RBY1) bounds & magic
 				a4:32 = mem32[base_s + exe.Dep0Header.src_capsule_off]
 				a5:32 = mem32[base_s + exe.Dep0Header.src_capsule_len]
 				t0:32 = mem32[base_s + exe.Dep0Header.flags]
@@ -2084,22 +2084,24 @@ else
 					goto .vs_done
 				end
 
-				// 6. Construct 86-byte domain-separated signing message:
-				//    "GROUDON-EXE1-SIG0-V1" (20B) || trust_tier (u16 LE) || key_id (32B) || content_digest (32B)
+				// 6. Construct 83-byte domain-separated signing message:
+				//    "RUBY-EXE1-SIG0-V1" (17B) || trust_tier (u16 LE) || key_id (32B) || content_digest (32B)
 				addr_stack @a0, frame.msg
 				movi @t0, exe.SIG0_DOM_Q0
 				mem64[a0 + 0] = t0
 				movi @t0, exe.SIG0_DOM_Q1
 				mem64[a0 + 8] = t0
-				movi @t0:32, exe.SIG0_DOM_D2
-				mem32[a0 + 16] = t0:32
+				t0 = exe.SIG0_DOM_B2
+				mem8[a0 + 16] = t0
 				t0 = mem64[stack + frame.tier_loc]
-				mem16[a0 + 20] = t0
+				mem8[a0 + 17] = t0
+				t0 >>= 8
+				mem8[a0 + 18] = t0
 
 				a1 = sig_s
 				a1 += exe.Sig0Payload.key_id
 				a2 = a0
-				a2 += 22
+				a2 += 19
 				t0 = 0
 				while t0 <u 64 do
 					t1 = mem8[a1 + t0]
@@ -2107,7 +2109,7 @@ else
 					t0 += 1
 				end
 
-				// 7. Verify Ed25519 signature over 86-byte message
+				// 7. Verify Ed25519 signature over 83-byte message
 				a0 = sig_s
 				a0 += exe.Sig0Payload.signature
 				addr_stack @a1, frame.msg

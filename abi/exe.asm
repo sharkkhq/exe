@@ -1,4 +1,4 @@
-// exe/abi/exe.asm — Layer 0: EXE1 (Groudon Executable) Wire Format Constants & Structs
+// exe/abi/exe.asm — Layer 0: EXE1 (Ruby Executable) Wire Format Constants & Structs
 // Normative specification: sharkkhq/exe docs/exe-v1-format.md
 // Targets: all 6 profiles (sysv_x64, aapcs64, win64_x64, win64_a64, darwin_x64, darwin_a64).
 // Dependencies: none (strictly Layer 0 freestanding, 0 bytes emitted on import).
@@ -106,11 +106,11 @@ SIG0_VERSION            = 1
 SIG0_TRUST_VENDOR       = 1
 SIG0_TRUST_LOCAL_REBUILD = 2
 SIG0_ALG_BLAKE3_ED25519 = 1
-SIG0_DOMAIN_LEN         = 20            // "GROUDON-EXE1-SIG0-V1"
-SIG0_SIGN_MSG_LEN       = 86            // 20 + 2 + 32 + 32
-SIG0_DOM_Q0             = 0x2D4E4F44554F5247 // "GROUDON-"
-SIG0_DOM_Q1             = 0x4749532D31455845 // "EXE1-SIG"
-SIG0_DOM_D2             = 0x31562D30    // "0-V1"
+SIG0_DOMAIN_LEN         = 17            // "RUBY-EXE1-SIG0-V1"
+SIG0_SIGN_MSG_LEN       = 83            // 17 + 2 + 32 + 32
+SIG0_DOM_Q0             = 0x4558452D59425552 // "RUBY-EXE"
+SIG0_DOM_Q1             = 0x562D304749532D31 // "1-SIG0-V"
+SIG0_DOM_B2             = 0x31          // "1"
 
 DEP0_VERSION            = 1
 DEP0_F_PRUNED           = 1 << 0
@@ -131,7 +131,7 @@ DEP0_KIND_EXE_LIB       = 6
 DEP0_IN_F_SURVIVED_PRUNE = 1 << 0
 DEP0_IN_F_KNOWN_MASK    = DEP0_IN_F_SURVIVED_PRUNE
 
-DEP0_CAPSULE_MAGIC      = 0x31445247    // "GRD1"
+DEP0_CAPSULE_MAGIC      = 0x31594252    // "RBY1"
 
 SYM0_VERSION            = 1
 
@@ -142,7 +142,7 @@ EXE_DBG_INLINE_SYMS     = 2
 EXE_UNW_FP_CHAIN        = 0
 EXE_UNW_FRAMELESS_IMM   = 1
 
-// ---- Canonical Validator Error Codes (Groudon error space) ----
+// ---- Canonical Validator Error Codes (Ruby error space) ----
 EXE_OK                  = 0
 EXE_ERR_INVAL           = -1
 EXE_ERR_ACCESS          = -3
@@ -243,7 +243,7 @@ struct Sig0Payload, layout=c
 	_pad:           u16         // +0x06  must be 0
 	key_id:         u8[32]      // +0x08  BLAKE3-256 of Ed25519 public key
 	content_digest: u8[32]      // +0x28  BLAKE3-256 over canonical signing envelope
-	signature:      u8[64]      // +0x48  Ed25519 over "GROUDON-EXE1-SIG0-V1" || trust_tier || key_id || content_digest
+	signature:      u8[64]      // +0x48  Ed25519 over "RUBY-EXE1-SIG0-V1" || trust_tier || key_id || content_digest
 end
 assert Sig0Payload.SIZE == 136
 assert Sig0Payload.version == 0x00
@@ -320,7 +320,7 @@ assert Dep0Define.has_val == 0x06
 assert Dep0Define.val == 0x08
 
 struct Dep0CapsuleHeader, layout=c
-	magic:      u32             // +0x00  DEP0_CAPSULE_MAGIC ("GRD1")
+	magic:      u32             // +0x00  DEP0_CAPSULE_MAGIC ("RBY1")
 	file_count: u32             // +0x04
 	raw_bytes:  u32             // +0x08
 	comp_bytes: u32             // +0x0C

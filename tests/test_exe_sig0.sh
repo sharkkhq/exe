@@ -814,7 +814,7 @@ def build_dep0(inputs, defines=None, capsule=None, version=1, arch=1, flags=0):
 def build_exe_with_exts(ext_items, rx_payload=None, ro_payload=None):
     # ext_items: list of (tag, flags, payload_bytes) sorted ascending by tag
     rx_bytes = rx_payload if rx_payload is not None else bytes([0x90] * 128 + [0xc3] + [0] * (4096 - 129))
-    ro_bytes = ro_payload if ro_payload is not None else (b"Groudon-EXE1-RODATA\x00" + bytes(4096 - 20))
+    ro_bytes = ro_payload if ro_payload is not None else (b"Ruby-EXE1-RODATA\x00" + bytes(4096 - 17))
     segs = [
         (0x0000, 4096, 4096, 4096, 1, 0),  # SEG_RX
         (0x1000, 4096, 8192, 4096, 2, 0),  # SEG_RO
@@ -852,12 +852,12 @@ TAG_DBG0 = 0x30474244
 TAG_SIG0 = 0x30474953
 TAG_DEP0 = 0x30504544
 
-# 1. Build valid EXE1 with ISA0, DBG0 (distinctive build_id), and DEP0 (sorted inputs + define + GRD1 capsule)
+# 1. Build valid EXE1 with ISA0, DBG0 (distinctive build_id), and DEP0 (sorted inputs + define + RBY1 capsule)
 isa0_payload = struct.pack("<QQ", 0x1, 0x3)
 build_id = bytes(range(0xA0, 0xC0))
 dbg0_name = b"test_prog.defogger"
 dbg0_payload = build_id + struct.pack("<HHI", len(dbg0_name), 1, 0) + dbg0_name
-capsule_blob = struct.pack("<IIII", 0x31445247, 1, 12, 8) + b"CAPSDATA"
+capsule_blob = struct.pack("<IIII", 0x31594252, 1, 12, 8) + b"CAPSDATA"
 dep0_payload = build_dep0(
     inputs=[
         ("app/main.asm", 3, 1),
@@ -950,11 +950,11 @@ for e_tag, e_fl, e_fo, e_sz in orig_exts:
 env.extend(unsigned_buf[4096:12288])
 assert sig0_digest == ref_blake3(env), "content_digest != reference BLAKE3(canonical envelope)!"
 
-sign_msg86 = b"GROUDON-EXE1-SIG0-V1" + struct.pack("<H", 1) + sig0_key_id + sig0_digest
-assert len(sign_msg86) == 86
-assert ref_ed25519_verify_openssl(pub_vendor_bytes, sign_msg86, sig0_sig64, out_dir), \
-    "OpenSSL Ed25519 rejected Sig0Payload signature over 86-byte wire message!"
-assert not ref_ed25519_verify_openssl(pub_vendor_bytes, sign_msg86[:-1] + bytes([sign_msg86[-1] ^ 1]), sig0_sig64, out_dir), \
+sign_msg83 = b"RUBY-EXE1-SIG0-V1" + struct.pack("<H", 1) + sig0_key_id + sig0_digest
+assert len(sign_msg83) == 83
+assert ref_ed25519_verify_openssl(pub_vendor_bytes, sign_msg83, sig0_sig64, out_dir), \
+    "OpenSSL Ed25519 rejected Sig0Payload signature over 83-byte wire message!"
+assert not ref_ed25519_verify_openssl(pub_vendor_bytes, sign_msg83[:-1] + bytes([sign_msg83[-1] ^ 1]), sig0_sig64, out_dir), \
     "OpenSSL Ed25519 accepted mutated message!"
 
 # Verify validate + embedded DEP0 still pass on signed image

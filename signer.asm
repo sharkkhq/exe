@@ -292,20 +292,22 @@ else
 					goto .gs_done
 				end
 
-				// 6. Build 86-byte signing message & sign via Ed25519
+				// 6. Build 83-byte signing message & sign via Ed25519
 				addr_stack @a0, frame.msg
 				movi @t0, exe.SIG0_DOM_Q0
 				mem64[a0 + 0] = t0
 				movi @t0, exe.SIG0_DOM_Q1
 				mem64[a0 + 8] = t0
-				movi @t0:32, exe.SIG0_DOM_D2
-				mem32[a0 + 16] = t0:32
+				t0 = exe.SIG0_DOM_B2
+				mem8[a0 + 16] = t0
 				t0 = mem64[stack + frame.tier_loc]
-				mem16[a0 + 20] = t0
+				mem8[a0 + 17] = t0
+				t0 >>= 8
+				mem8[a0 + 18] = t0
 
 				addr_stack @a1, frame.key_id
 				a2 = a0
-				a2 += 22
+				a2 += 19
 				t0 = 0
 				while t0 <u 32 do
 					t1 = mem8[a1 + t0]
@@ -315,7 +317,7 @@ else
 
 				addr_stack @a1, frame.digest
 				a2 = a0
-				a2 += 54
+				a2 += 51
 				t0 = 0
 				while t0 <u 32 do
 					t1 = mem8[a1 + t0]

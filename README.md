@@ -9,7 +9,7 @@
 - **Strict W^X by structure:** `RWX` is unrepresentable in `ExeSegment.kind` (`SEG_RX`, `SEG_RO`, `SEG_RO_REL`, `SEG_RW`).
 - **Header isolation:** Page 0 (`[0, 1 << page_shift)`) contains only `ExeHeader` (64 B), `ExeSegment[]` (`1..8` × 32 B), `ExeExt[]` (`0..8` × 16 B), and zero padding (`<= 448 B`, 7 cache lines) — never mapped executable or writable.
 - **Bounded, integer-only validation:** Zero heap allocation, `--no-simd`, pin-safe (`r15`/`x28`), `O(N)` CRC32C + bounds validation, 100% statically contract-proven on `sysv_x64` and `aapcs64`.
-- **Optional unmapped extensions:** `ISA0`, `DBG0`, `SIG0` (Ed25519 + BLAKE3-256), `REL0`, `SYM0` (eager 2-level `EXE_KIND_LIB` binding with checked ABI contract hashes), `CAP0`, `DEP0` (causal build graph + optional LZ4 `GRD1` source capsule), `TLS0`, `UNW0`.
+- **Optional unmapped extensions:** `ISA0`, `DBG0`, `SIG0` (Ed25519 + BLAKE3-256), `REL0`, `SYM0` (eager 2-level `EXE_KIND_LIB` binding with checked ABI contract hashes), `CAP0`, `DEP0` (causal build graph + optional LZ4 `RBY1` source capsule), `TLS0`, `UNW0`.
 
 ## Repository Layout
 

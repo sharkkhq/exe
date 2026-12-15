@@ -176,7 +176,7 @@ else
 				end
 			end
 
-			frame save abi.lr, abi.s0, abi.s1, abi.s2, abi.s3, abi.s4, locals(info: exefmt.ExeInfo, old_hdr: u8[exe.EXE_MAX_HDR_BYTES], pub32: u8[32], key_id: u8[32], digest: u8[32], msg: u8[96], sig64: u8[64], cap_loc: u64, seed_loc: u64, tier_loc: u64, ext_base: u64, canon_end: u64, sig0_off: u64, out_size: u64, new_ecnt: u64, inserted: u64, ret_len: u64, err_loc: i64), align 16
+			frame save abi.lr, abi.s0, abi.s1, abi.s2, abi.s3, abi.s4, locals(info: exefmt.ExeInfo, old_hdr: u8[exe.EXE_MAX_HDR_BYTES], pub32: u8[32], key_id: u8[32], digest: u8[32], msg: u8[96], sig64: u8[64], ed_sp: ed25519.SignParams, cap_loc: u64, seed_loc: u64, tier_loc: u64, ext_base: u64, canon_end: u64, sig0_off: u64, out_size: u64, new_ecnt: u64, inserted: u64, ret_len: u64, err_loc: i64), align 16
 				in_s = a0
 				inlen_s = a1
 				out_s = a2
@@ -325,11 +325,17 @@ else
 					t0 += 1
 				end
 
-				addr_stack @a0, frame.sig64
-				addr_stack @a1, frame.msg
-				a2 = exe.SIG0_SIGN_MSG_LEN
-				a3 = mem64[stack + frame.seed_loc]
-				addr_stack @a4, frame.pub32
+				addr_stack @a0, frame.ed_sp
+				addr_stack @t0, frame.sig64
+				mem64[a0 + ed25519.SignParams.sig] = t0
+				addr_stack @t0, frame.msg
+				mem64[a0 + ed25519.SignParams.msg] = t0
+				t0 = exe.SIG0_SIGN_MSG_LEN
+				mem64[a0 + ed25519.SignParams.msg_len] = t0
+				t0 = mem64[stack + frame.seed_loc]
+				mem64[a0 + ed25519.SignParams.seed] = t0
+				addr_stack @t0, frame.pub32
+				mem64[a0 + ed25519.SignParams.pub] = t0
 				invoke ed25519.sign
 
 				// 7. Snapshot old metadata [0..meta_end) onto stack (safe even when out_buf == in_buf)
